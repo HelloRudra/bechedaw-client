@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
 import Logo from "./Logo";
+
 
 const quickLinks = [
   { href: "/", label: "Home" },
@@ -20,6 +21,11 @@ const importantLinks = [
 export default function Footer() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+    const [year, setYear] = useState(2026);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
 
   // UI only for now: no data is sent anywhere
   function subscribe(e: React.FormEvent) {
@@ -94,7 +100,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-cream/20 py-4 text-center text-sm">
-        © {new Date().getFullYear()} Bechedaw.com. All rights reserved.
+                © {year} Bechedaw.com. All rights reserved.
       </div>
     </footer>
   );
