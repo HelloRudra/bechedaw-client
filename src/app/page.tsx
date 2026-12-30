@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { apiGet, apiGetAuth } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
+import CategoryGrid from "@/components/CategoryGrid";
 
 type Health = {
   success: boolean;
