@@ -106,6 +106,7 @@ export default function Home() {
           </>
         )}
       </div>
+      <CategoryGrid />
     </main>
   );
 }
