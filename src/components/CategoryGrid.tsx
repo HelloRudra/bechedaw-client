@@ -25,7 +25,7 @@ const icons: Record<string, LucideIcon> = {
   "home appliances": Refrigerator,
 };
 
-export default function CategoryGrid() {
+export default function CategoryGrid({ title = "Popular Categories" }: { title?: string }) {
   const [categories, setCategories] = useState<Category[] | null>(null);
   const [error, setError] = useState("");
 
@@ -37,8 +37,7 @@ export default function CategoryGrid() {
 
   return (
     <section className="w-full max-w-5xl">
-      <h2 className="mb-6 text-3xl font-bold text-navy">Popular Categories</h2>
-
+      <h2 className="mb-6 text-3xl font-bold text-navy">{title}</h2>
       {error && <p className="font-medium text-pink">Could not load categories: {error}</p>}
 
       {!error && categories === null && (
