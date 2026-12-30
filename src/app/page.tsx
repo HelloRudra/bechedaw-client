@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { apiGet } from "@/lib/api";
+import { apiGet, apiGetAuth } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 
 type Health = {
@@ -12,10 +12,16 @@ type Health = {
   collections: number;
 };
 
+const protectedTests = [
+  { label: "Who am I", path: "/api/me" },
+  { label: "Admin area", path: "/api/admin/ping" },
+  { label: "Seller area", path: "/api/seller/ping" },
+];
+
 export default function Home() {
   const [health, setHealth] = useState<Health | null>(null);
   const [error, setError] = useState("");
-  const [tokenInfo, setTokenInfo] = useState("");
+  const [apiResult, setApiResult] = useState("");
 
   const { data: session, isPending } = authClient.useSession();
 
@@ -25,11 +31,14 @@ export default function Home() {
       .catch((e) => setError(e.message));
   }, []);
 
-  async function testToken() {
-    const { data, error: tokenError } = await authClient.token();
-    if (tokenError || !data) return setTokenInfo("Could not get a token");
-    const payload = JSON.parse(atob(data.token.split(".")[1]));
-    setTokenInfo(JSON.stringify({ id: payload.id, email: payload.email }, null, 2));
+  async function callProtected(path: string) {
+    setApiResult("Loading...");
+    try {
+      const result = await apiGetAuth(path);
+      setApiResult(`OK ${path}\n${JSON.stringify(result, null, 2)}`);
+    } catch (e) {
+      setApiResult(`BLOCKED ${path}\n${(e as Error).message}`);
+    }
   }
 
   return (
@@ -55,16 +64,10 @@ export default function Home() {
 
         {!isPending && !session && (
           <div className="flex gap-3">
-            <Link
-              href="/login"
-              className="rounded-lg bg-navy px-5 py-2 font-semibold text-cream hover:bg-plum"
-            >
+            <Link href="/login" className="rounded-lg bg-navy px-5 py-2 font-semibold text-cream hover:bg-plum">
               Login
             </Link>
-            <Link
-              href="/register"
-              className="rounded-lg border border-navy px-5 py-2 font-semibold text-navy hover:bg-navy hover:text-cream"
-            >
+            <Link href="/register" className="rounded-lg border border-navy px-5 py-2 font-semibold text-navy hover:bg-navy hover:text-cream">
               Register
             </Link>
           </div>
@@ -75,17 +78,17 @@ export default function Home() {
             <p className="text-charcoal">
               Logged in as <strong>{session.user.name}</strong> ({session.user.email})
             </p>
-            <p className="text-charcoal">
-              Role: <strong>{session.user.role}</strong>
-              {session.user.sellerStatus && ` | Seller status: ${session.user.sellerStatus}`}
-            </p>
-            <div className="flex gap-3">
-              <button
-                onClick={testToken}
-                className="rounded-lg bg-navy px-5 py-2 font-semibold text-cream hover:bg-plum"
-              >
-                Test JWT
-              </button>
+
+            <div className="flex flex-wrap justify-center gap-3">
+              {protectedTests.map((t) => (
+                <button
+                  key={t.path}
+                  onClick={() => callProtected(t.path)}
+                  className="rounded-lg bg-navy px-5 py-2 font-semibold text-cream hover:bg-plum"
+                >
+                  {t.label}
+                </button>
+              ))}
               <button
                 onClick={() => authClient.signOut()}
                 className="rounded-lg border border-navy px-5 py-2 font-semibold text-navy hover:bg-navy hover:text-cream"
@@ -93,9 +96,10 @@ export default function Home() {
                 Logout
               </button>
             </div>
-            {tokenInfo && (
-              <pre className="rounded-lg bg-charcoal p-3 text-left text-sm text-cream">
-                {tokenInfo}
+
+            {apiResult && (
+              <pre className="max-w-md whitespace-pre-wrap rounded-lg bg-charcoal p-3 text-left text-sm text-cream">
+                {apiResult}
               </pre>
             )}
           </>
