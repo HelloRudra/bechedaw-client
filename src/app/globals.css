@@ -18,3 +18,12 @@ body {
   background-color: var(--color-cream);
   color: var(--color-charcoal);
 }
+@utility btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-5 py-2 font-semibold text-cream transition hover:bg-plum disabled:opacity-60;
+}
+@utility btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-navy px-5 py-2 font-semibold text-navy transition hover:bg-navy hover:text-cream;
+}
+@utility btn-light {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-cream px-5 py-2 font-semibold text-navy transition hover:bg-teal;
+}
