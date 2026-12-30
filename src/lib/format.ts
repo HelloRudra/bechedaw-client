@@ -1,0 +1,27 @@
+export const CONDITIONS = [
+  { value: "new", label: "New" },
+  { value: "like-new", label: "Like New" },
+  { value: "used", label: "Used" },
+  { value: "refurbished", label: "Refurbished" },
+];
+
+export const SORT_OPTIONS = [
+  { value: "newest", label: "Newest first" },
+  { value: "price_asc", label: "Price: Low to High" },
+  { value: "price_desc", label: "Price: High to Low" },
+  { value: "popular", label: "Most viewed" },
+];
+
+export const formatPrice = (amount: number) => `৳${amount.toLocaleString("en-US")}`;
+
+export const conditionLabel = (value: string) =>
+  CONDITIONS.find((c) => c.value === value)?.label ?? value;
+
+export function formatDate(iso?: string) {
+  if (!iso) return "";
+  return new Date(iso).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
