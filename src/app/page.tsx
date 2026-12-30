@@ -5,6 +5,7 @@ import Link from "next/link";
 import { apiGet, apiGetAuth } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import CategoryGrid from "@/components/CategoryGrid";
+import FeaturedListings from "@/components/FeaturedListings";
 
 type Health = {
   success: boolean;
