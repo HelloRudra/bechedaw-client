@@ -12,7 +12,7 @@ const items: NavItem[] = [
   { href: "/dashboard/admin/categories", label: "Categories", icon: Tags },
   { href: "/dashboard/admin/orders", label: "Orders", icon: ShoppingCart, soon: true },
   { href: "/dashboard/admin/transactions", label: "Transactions", icon: CreditCard, soon: true },
-  { href: "/dashboard/admin/reviews", label: "Reviews", icon: Star, soon: true },
+  { href: "/dashboard/admin/reviews", label: "Reviews", icon: Star },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
