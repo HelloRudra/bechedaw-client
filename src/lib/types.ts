@@ -16,12 +16,14 @@ export type Listing = {
   status: string;
   views: number;
   isFeatured: boolean;
+  rejectionReason?: string;
   createdAt: string;
   sellerId?: string;
   category?: { _id: string; name: string };
   seller?: {
     _id: string;
     name: string;
+    email?: string;
     image?: string;
     businessName?: string;
     createdAt?: string;
