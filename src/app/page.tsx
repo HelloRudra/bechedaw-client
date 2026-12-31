@@ -1,6 +1,7 @@
 import Hero from "@/components/home/Hero";
 import HowItWorks from "@/components/home/HowItWorks";
 import WhyChoose from "@/components/home/WhyChoose";
+import Testimonials from "@/components/home/Testimonials";
 import CtaBanner from "@/components/home/CtaBanner";
 import CategoryGrid from "@/components/CategoryGrid";
 import FeaturedListings from "@/components/FeaturedListings";
@@ -17,6 +18,7 @@ export default function Home() {
         <CategoryGrid />
       </section>
       <WhyChoose />
+      <Testimonials />
       <CtaBanner />
     </>
   );
