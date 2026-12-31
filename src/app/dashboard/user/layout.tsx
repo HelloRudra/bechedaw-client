@@ -8,7 +8,7 @@ const items: NavItem[] = [
   { href: "/dashboard/user", label: "Overview", icon: LayoutDashboard },
   { href: "/dashboard/user/orders", label: "My Orders", icon: ShoppingBag },
   { href: "/dashboard/user/reviews", label: "My Reviews", icon: Star, soon: true },
-  { href: "/dashboard/user/become-seller", label: "Become a Seller", icon: Store, soon: true },
+  { href: "/dashboard/user/become-seller", label: "Become a Seller", icon: Store },
   { href: "/dashboard/user/profile", label: "Profile", icon: User, soon: true },
 ];
 
