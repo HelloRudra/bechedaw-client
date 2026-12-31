@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { Toaster } from "sonner";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteChrome from "@/components/SiteChrome";
 
 const font = Plus_Jakarta_Sans({ subsets: ["latin"] });
 
@@ -15,9 +15,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className={`${font.className} flex min-h-screen flex-col`}>
-        <Navbar />
-        <div className="flex-1">{children}</div>
-        <Footer />
+        <SiteChrome>{children}</SiteChrome>
+        <Toaster
+          position="top-right"
+          toastOptions={{
+            style: { background: "#EFE8DD", color: "#303841", border: "1px solid #76ABAE" },
+          }}
+        />
       </body>
     </html>
   );
