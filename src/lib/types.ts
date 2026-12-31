@@ -36,3 +36,30 @@ export type Pagination = {
   total: number;
   totalPages: number;
 };
+export type Order = {
+  _id: string;
+  listingId: string;
+  amount: number;
+  status: "pending" | "confirmed" | "shipped" | "delivered" | "cancelled" | "refunded";
+  paymentStatus: "unpaid" | "paid" | "failed" | "refunded";
+  listing?: { title: string; image: string; price: number };
+  shippingAddress: {
+    fullName: string;
+    phone: string;
+    address: string;
+    city: string;
+    postalCode?: string;
+  };
+  timeline: { status: string; at: string; note?: string }[];
+  createdAt: string;
+  updatedAt: string;
+  seller?: { _id: string; name: string; image?: string; businessName?: string };
+  buyer?: { _id: string; name: string };
+  payment?: {
+    transactionId: string;
+    status: string;
+    method: string;
+    amount: number;
+    paidAt?: string;
+  } | null;
+};
