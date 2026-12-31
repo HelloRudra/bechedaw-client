@@ -88,3 +88,13 @@ export type SellerApplication = {
   createdAt: string;
   user?: { _id: string; name: string; email: string; image?: string };
 };
+
+export type Review = {
+  _id: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
+  listing?: { title: string; image: string };
+  reviewer?: { _id: string; name: string; image?: string };
+  seller?: { _id: string; name: string; businessName?: string };
+};
