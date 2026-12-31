@@ -9,6 +9,7 @@ import { authClient } from "@/lib/auth-client";
 import { formatDate, formatPrice } from "@/lib/format";
 import type { Listing } from "@/lib/types";
 import ConditionBadge from "@/components/ConditionBadge";
+import SellerRating from "@/components/SellerRating";
 
 type State = { key: string; listing?: Listing; error?: string };
 
@@ -129,6 +130,7 @@ export default function ListingDetailsPage() {
               <p className="text-sm text-charcoal">
                 Verified seller{listing.seller?.createdAt && ` · Member since ${formatDate(listing.seller.createdAt)}`}
               </p>
+              {listing.seller?._id && <SellerRating sellerId={listing.seller._id} />}
             </div>
           </div>
 

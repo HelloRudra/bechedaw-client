@@ -9,6 +9,7 @@ import { formatDateTime, formatPrice } from "@/lib/format";
 import type { Order } from "@/lib/types";
 import StatusBadge from "./StatusBadge";
 import ConfirmDialog from "./ConfirmDialog";
+import OrderReview from "./OrderReview";
 
 type State = { key: string; order?: Order; error?: string };
 
@@ -173,7 +174,7 @@ export default function OrderDetail({ id, listPath }: { id: string; listPath: st
                   Mark as delivered
                 </button>
               )}
-              {order.status === "delivered" && <p className="text-sm text-charcoal">Delivered. Thank you for using Bechedaw.com!</p>}
+              {order.status === "delivered" && <OrderReview orderId={order._id} />}
               {order.status === "cancelled" && <p className="text-sm text-charcoal">This order was cancelled.</p>}
             </div>
           </section>
