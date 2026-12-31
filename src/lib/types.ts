@@ -63,3 +63,28 @@ export type Order = {
     paidAt?: string;
   } | null;
 };
+
+export type UserRow = {
+  _id: string;
+  name: string;
+  email: string;
+  image?: string;
+  role: string;
+  sellerStatus?: string;
+  businessName?: string;
+  businessDescription?: string;
+  phone?: string;
+  isBanned?: boolean;
+  createdAt: string;
+};
+
+export type SellerApplication = {
+  _id: string;
+  businessName: string;
+  businessDescription: string;
+  nidOrDocument: string;
+  status: string;
+  rejectionReason?: string;
+  createdAt: string;
+  user?: { _id: string; name: string; email: string; image?: string };
+};
