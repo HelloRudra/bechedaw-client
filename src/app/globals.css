@@ -27,3 +27,6 @@ body {
 @utility btn-light {
   @apply inline-flex items-center justify-center gap-2 rounded-lg bg-cream px-5 py-2 font-semibold text-navy transition hover:bg-teal;
 }
+html { scroll-behavior: smooth; }
+
+html { scroll-behavior: smooth; }

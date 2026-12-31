@@ -17,7 +17,7 @@ export default function FeaturedListings() {
   }, []);
 
   return (
-    <section className="w-full max-w-5xl">
+    <section className="w-full max-w-7xl">
       <div className="mb-6 flex items-end justify-between gap-4">
         <h2 className="text-3xl font-bold text-navy">Featured Listings</h2>
         <Link href="/listings" className="font-semibold text-navy underline hover:text-plum">View all</Link>

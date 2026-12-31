@@ -36,12 +36,12 @@ export default function CategoryGrid({ title = "Popular Categories" }: { title?:
   }, []);
 
   return (
-    <section className="w-full max-w-5xl">
+    <section className="w-full max-w-7xl">
       <h2 className="mb-6 text-3xl font-bold text-navy">{title}</h2>
       {error && <p className="font-medium text-pink">Could not load categories: {error}</p>}
 
       {!error && categories === null && (
-        <div className="grid auto-rows-fr grid-cols-2 gap-4 md:grid-cols-3">
+        <div className="grid auto-rows-fr grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6 lg:grid-cols-6">
           {Array.from({ length: 6 }).map((_, i) => (
             <div key={i} className="h-40 animate-pulse rounded-2xl bg-teal/30" />
           ))}
@@ -53,7 +53,7 @@ export default function CategoryGrid({ title = "Popular Categories" }: { title?:
       )}
 
       {categories && categories.length > 0 && (
-        <div className="grid auto-rows-fr grid-cols-2 gap-4 md:grid-cols-3">
+        <div className="grid auto-rows-fr grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6 lg:grid-cols-6">
           {categories.map((c) => {
             const Icon = icons[c.name.toLowerCase()] ?? Tag;
             return (
