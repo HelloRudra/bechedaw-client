@@ -34,3 +34,9 @@ export function formatDateTime(iso?: string) {
     minute: "2-digit",
   });
 }
+
+// "2026-08" becomes "Aug"
+export function monthLabel(key: string) {
+  const [year, month] = key.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, 1)).toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });
+}
