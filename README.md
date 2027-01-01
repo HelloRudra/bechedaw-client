@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+A full-stack community marketplace where people buy and sell pre-owned goods. This repository is the **Next.js client**. The Express API lives in the server repository.
 
-## Getting Started
+## Live links
+- Website: https://bechedaw-client-nine-zeta.vercel.app
+- Client repository: you are already here
+- Server repository: https://github.com/HelloRudra/bechedaw-server
 
-First, run the development server:
+## Purpose
+Social media buy-and-sell groups have no seller verification, no structured search, no secure payment and no accountability. Bechedaw.com replaces them with approved sellers, moderated listings, advanced search, Stripe payments, reviews and full admin oversight.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Test credentials
+| Role | Email | Password |
+|---|---|---|
+| Admin |secret
+| Seller (approved) | {{SELLER_EMAIL}} | {{SELLER_PASS}} |
+| Buyer | {{USER_EMAIL}} | {{USER_PASS}} |
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Stripe test card: `4242 4242 4242 4242`, any future expiry date, any 3-digit code.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Key features
+- Three roles (admin, seller, buyer) with role-based access on both client and server
+- Registration as buyer or seller, seller approval by admin, "Become a Seller" application with document upload
+- Listings with image upload, admin approval, featured listings, soft delete
+- Backend search, filters (category, price, condition, location), sorting and pagination
+- Stripe Checkout with server-side verification, duplicate-payment protection and automatic refund if an item was already sold
+- Order flow: pending, confirmed, shipped, delivered, cancelled, refunded, with a timeline
+- Reviews (only after delivery, once per order), seller ratings and home page testimonials
+- Dashboards for all three roles with charts built from MongoDB aggregation pipelines
+- Admin: users, sellers, listings, categories, orders (with refunds), transactions and reviews
+- AI shopping assistant (Google Gemini through the server) that only recommends real listings
+- Wishlist, notification bell, profile management, skeleton loaders, toasts, confirmation dialogs
+- Responsive design with a custom palette and Motion animations
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tech stack
+Next.js (App Router), TypeScript, Tailwind CSS, BetterAuth (MongoDB adapter, JWT plugin), Motion, Recharts.
 
-## Learn More
+## npm packages used
+`next`, `react`, `react-dom`, `better-auth`, `@better-auth/mongo-adapter`, `mongodb`, `motion`, `lucide-react`, `sonner`, `recharts`, `tailwindcss`, `@tailwindcss/postcss`, `typescript`, `eslint`, `eslint-config-next`, `@types/node`, `@types/react`, `@types/react-dom`
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
