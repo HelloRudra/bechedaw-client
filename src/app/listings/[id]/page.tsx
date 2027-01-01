@@ -9,6 +9,7 @@ import { authClient } from "@/lib/auth-client";
 import { formatDate, formatPrice } from "@/lib/format";
 import type { Listing } from "@/lib/types";
 import ConditionBadge from "@/components/ConditionBadge";
+import WishlistButton from "@/components/WishlistButton";
 import SellerRating from "@/components/SellerRating";
 
 type State = { key: string; listing?: Listing; error?: string };
@@ -99,7 +100,10 @@ export default function ListingDetailsPage() {
             )}
           </div>
 
-          <h1 className="text-3xl font-bold text-navy">{listing.title}</h1>
+          <div className="flex items-start justify-between gap-3">
+            <h1 className="text-3xl font-bold text-navy">{listing.title}</h1>
+            <WishlistButton listingId={listing._id} />
+          </div>
           <p className="text-4xl font-extrabold text-navy">{formatPrice(listing.price)}</p>
 
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-charcoal">
