@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import AssistantWidget from "./AssistantWidget";
 
 // Shows its children on public pages only. Dashboards bring their own header.
 function PublicOnly({ children }: { children: React.ReactNode }) {
@@ -26,6 +27,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       <Suspense fallback={null}>
         <PublicOnly>
           <Footer />
+          <AssistantWidget />
         </PublicOnly>
       </Suspense>
     </>
