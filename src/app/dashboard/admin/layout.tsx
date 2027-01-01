@@ -10,8 +10,8 @@ const items: NavItem[] = [
   { href: "/dashboard/admin/sellers", label: "Manage Sellers", icon: Store },
   { href: "/dashboard/admin/listings", label: "Manage Listings", icon: Package },
   { href: "/dashboard/admin/categories", label: "Categories", icon: Tags },
-  { href: "/dashboard/admin/orders", label: "Orders", icon: ShoppingCart, soon: true },
-  { href: "/dashboard/admin/transactions", label: "Transactions", icon: CreditCard, soon: true },
+  { href: "/dashboard/admin/orders", label: "Orders", icon: ShoppingCart },
+  { href: "/dashboard/admin/transactions", label: "Transactions", icon: CreditCard },
   { href: "/dashboard/admin/reviews", label: "Reviews", icon: Star },
 ];
 
