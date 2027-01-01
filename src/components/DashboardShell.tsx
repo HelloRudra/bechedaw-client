@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Menu, X, LogOut, Globe, type LucideIcon } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import Logo from "./Logo";
+import NotificationBell from "./NotificationBell";
 
 export type NavItem = { href: string; label: string; icon: LucideIcon; soon?: boolean };
 
@@ -103,6 +104,7 @@ export default function DashboardShell({
           <h2 className="font-bold text-navy">{roleLabel} Dashboard</h2>
 
           <div className="ml-auto flex items-center gap-3">
+            <NotificationBell />
             <div className="hidden text-right sm:block">
               <p className="text-sm font-semibold text-navy">{user?.name}</p>
               <p className="text-xs capitalize text-charcoal">{user?.role}</p>

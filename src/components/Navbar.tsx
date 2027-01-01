@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Menu, X, Search, ChevronDown } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import Logo from "./Logo";
+import NotificationBell from "./NotificationBell";
 
 const links = [
   { href: "/", label: "Home" },
@@ -93,6 +94,7 @@ export default function Navbar() {
         <div className="ml-auto hidden w-64 lg:block">{searchBox}</div>
 
         <div className="hidden items-center gap-3 lg:flex">
+          {user && <NotificationBell />}
           {isPending ? (
             <div className="h-9 w-24 animate-pulse rounded-lg bg-cream/20" />
           ) : user ? (
