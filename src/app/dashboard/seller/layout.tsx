@@ -11,7 +11,7 @@ const items: NavItem[] = [
   { href: "/dashboard/seller/listings/create", label: "Create Listing", icon: Plus },
   { href: "/dashboard/seller/sales", label: "My Sales", icon: Receipt },
   { href: "/dashboard/seller/purchases", label: "My Purchases", icon: ShoppingBag },
-  { href: "/dashboard/seller/profile", label: "Profile", icon: User, soon: true },
+  { href: "/dashboard/seller/profile", label: "Profile", icon: User },
 ];
 
 export default function SellerLayout({ children }: { children: React.ReactNode }) {
