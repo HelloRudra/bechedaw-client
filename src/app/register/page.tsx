@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import { authErrorMessage, NETWORK_ERROR } from "@/lib/authError";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -37,17 +38,21 @@ export default function RegisterPage() {
 
     setError("");
     setLoading(true);
-    const { error } = await authClient.signUp.email({
-      name: form.name.trim(),
-      email: form.email,
-      password: form.password,
-      image: form.image || undefined,
-      signupIntent: form.intent,
-    });
-    setLoading(false);
-
-    if (error) return setError(error.message ?? "Registration failed");
-    router.push("/");
+    try {
+      const { error } = await authClient.signUp.email({
+        name: form.name.trim(),
+        email: form.email,
+        password: form.password,
+        image: form.image || undefined,
+        signupIntent: form.intent,
+      });
+      if (error) return setError(authErrorMessage(error, "Registration failed"));
+      router.push("/");
+    } catch {
+      setError(NETWORK_ERROR);
+    } finally {
+      setLoading(false);
+    }
   }
 
   const input =

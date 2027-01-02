@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import { authErrorMessage, NETWORK_ERROR } from "@/lib/authError";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -18,11 +19,18 @@ export default function LoginPage() {
 
     setError("");
     setLoading(true);
-    const { error } = await authClient.signIn.email({ email, password });
-    setLoading(false);
-
-    if (error) return setError("Invalid email or password");
-    router.push("/");
+    try {
+      const { error } = await authClient.signIn.email({ email, password });
+      if (error) {
+        setError(error.status === 401 ? "Invalid email or password" : authErrorMessage(error, "Login failed"));
+        return;
+      }
+      router.push("/");
+    } catch {
+      setError(NETWORK_ERROR);
+    } finally {
+      setLoading(false); // always runs, so the button can never get stuck
+    }
   }
 
   const input =
@@ -30,7 +38,7 @@ export default function LoginPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center px-4">
-      <form onSubmit={handleSubmit} className="w-full max-w-md space-y-4 rounded-2xl bg-cream p-8 shadow-lg border border-teal">
+      <form onSubmit={handleSubmit} className="w-full max-w-md space-y-4 rounded-2xl border border-teal bg-cream p-8 shadow-lg">
         <h1 className="text-3xl font-bold text-navy">Welcome back</h1>
 
         <input className={input} type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -38,11 +46,7 @@ export default function LoginPage() {
 
         {error && <p className="font-medium text-pink">{error}</p>}
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full rounded-lg bg-navy px-4 py-2 font-semibold text-cream transition hover:bg-plum disabled:opacity-60"
-        >
+        <button type="submit" disabled={loading} className="btn-primary w-full">
           {loading ? "Logging in..." : "Login"}
         </button>
 
